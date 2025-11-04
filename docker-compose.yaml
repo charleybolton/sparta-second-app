@@ -14,9 +14,10 @@ services:
     container_name: javaapp
     restart: unless-stopped
     env_file: ./.env
+    environment:
+      - JAVA_TOOL_OPTIONS=-Xmx256m
     depends_on:
-      sqldb:
-        condition: service_started
+      - sqldb
 
   sqldb:
     image: mysql:8
@@ -27,7 +28,7 @@ services:
       MYSQL_DATABASE: library
     volumes:
       - mysql-data:/var/lib/mysql
-      - ./library.sql:/docker-entrypoint-initdb.d/library.sql
+      - ./app/library.sql:/docker-entrypoint-initdb.d/library.sql
 
 volumes:
   mysql-data:
