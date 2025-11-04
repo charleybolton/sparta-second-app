@@ -28,7 +28,7 @@ services:
       MYSQL_DATABASE: library
     volumes:
       - mysql-data:/var/lib/mysql
-      - ./app/library.sql:/docker-entrypoint-initdb.d/library.sql
+      - ./library.sql:/docker-entrypoint-initdb.d/library.sql
 
 volumes:
   mysql-data:
