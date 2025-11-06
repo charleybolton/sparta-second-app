@@ -39,12 +39,12 @@ metadata:
   name: library-app-svc
 spec:
   type: NodePort
-  ports:
-  - port: 5000 
-    targetPort: 5000
-    nodePort: 30005
   selector:
     app: library-app
+  ports:
+  - port: 5000
+    targetPort: 5000
+    nodePort: 30001
 
 ---
 apiVersion: autoscaling/v2
